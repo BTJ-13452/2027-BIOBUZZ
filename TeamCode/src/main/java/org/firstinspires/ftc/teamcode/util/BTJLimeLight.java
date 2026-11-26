@@ -1,8 +1,11 @@
 package org.firstinspires.ftc.teamcode.util;
 
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
+
+import java.util.List;
 
 public class BTJLimeLight {
 
@@ -42,4 +45,14 @@ public class BTJLimeLight {
         return 0;
     }
 
+    public static int getAprilTagId() {
+        llResult = limelight.getLatestResult();
+        if (llResult != null && llResult.isValid()) {
+            List<LLResultTypes.FiducialResult> fiducials = llResult.getFiducialResults();
+            if (fiducials != null && !fiducials.isEmpty()) {
+                return fiducials.get(0).getFiducialId();
+            }
+        }
+        return -1;
+    }
 }
