@@ -5,6 +5,8 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.robot.Turret;
+import org.firstinspires.ftc.teamcode.util.AllianceColor;
+
 @Disabled
 @TeleOp
 public class TestTurret extends OpMode {
@@ -15,7 +17,7 @@ public class TestTurret extends OpMode {
 
     @Override
     public void init() {
-        turret = new Turret(hardwareMap);
+        turret = new Turret(hardwareMap,AllianceColor.BLUE);
         turret.setAngle(targetAngle);
     }
 

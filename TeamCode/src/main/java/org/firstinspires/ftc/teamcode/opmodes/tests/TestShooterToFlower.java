@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.robot.Shooter;
+import org.firstinspires.ftc.teamcode.util.AllianceColor;
 
 
 @TeleOp
@@ -14,7 +15,7 @@ public class TestShooterToFlower extends OpMode {
 
     @Override
     public void init() {
-        shooter = new Shooter(hardwareMap);
+        shooter = new Shooter(hardwareMap, AllianceColor.BLUE);
     }
 
     @Override
