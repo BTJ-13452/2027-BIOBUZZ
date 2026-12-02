@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.util.AllianceColor;
 import org.firstinspires.ftc.teamcode.util.AxonServo;
 import org.firstinspires.ftc.teamcode.util.BTJConfiguration;
 import org.firstinspires.ftc.teamcode.util.BTJDirections;
@@ -42,7 +43,9 @@ public class Shooter implements BasicSystem {
     Servo servoPistonRight;
     Servo servoShooterAngle;
 
-    public Shooter(HardwareMap hardwareMap) {
+    BTJLimeLight limeLight;
+
+    public Shooter(HardwareMap hardwareMap, AllianceColor allianceColor) {
         shooterMotor1 = hardwareMap.get(DcMotorEx.class, BTJConfiguration.SHOOTER_MOTOR1_NAME);
         shooterMotor2 = hardwareMap.get(DcMotorEx.class, BTJConfiguration.SHOOTER_MOTOR2_NAME);
 
@@ -58,6 +61,8 @@ public class Shooter implements BasicSystem {
         servoPistonLeft.setDirection(BTJDirections.PISTON_SERVO_LEFT_DIRECTION);
         servoPistonRight.setDirection(BTJDirections.PISTON_SERVO_RIGHT_DIRECTION);
         servoShooterAngle.setDirection(BTJDirections.SHOOTER_ANGLE_SERVO_DIRECTION);
+
+        limeLight = new BTJLimeLight(hardwareMap, allianceColor);
 
         pidfCoefficients = new PIDFCoefficients(KP, KD, KI, KF);
 
@@ -108,8 +113,8 @@ public class Shooter implements BasicSystem {
 
     public double shooterByDistance() {
         return COEFFICIENT * Math.pow(EXPONENT, BTJLimeLight.getDistance());
-    }
 
+    }
 
     @Override
     public void activate() {
@@ -143,7 +148,10 @@ public class Shooter implements BasicSystem {
                 "Angle: " + getAngle() + "\n" +
                 "Opening size: " + getOpeningSize() + "\n" +
                 "Shooter to flower: " + "\n" +
+                shooterToFlower.toString() + "\n" +
+                "Shooter to flower: " + "\n" +
                 shooterToFlower.toString();
+
     }
 
 

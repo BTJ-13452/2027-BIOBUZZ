@@ -2,9 +2,11 @@ package org.firstinspires.ftc.teamcode.robot;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.teamcode.util.AllianceColor;
 import org.firstinspires.ftc.teamcode.util.AxonCRServo;
 import org.firstinspires.ftc.teamcode.util.BTJConfiguration;
 import org.firstinspires.ftc.teamcode.util.BTJDirections;
+import org.firstinspires.ftc.teamcode.util.BTJLimeLight;
 import org.firstinspires.ftc.teamcode.util.BTJPID;
 import org.firstinspires.ftc.teamcode.util.BTJSystem;
 
@@ -15,21 +17,33 @@ public class Turret implements BTJSystem {
     final double MAX_ANGLE = Math.PI;
     final double MIN_ANGLE = -Math.PI;
     final double GEAR_RATIO = 2.75;
-    AxonCRServo axonCRServo;
     double targetAngle;
-    BTJPID pid;
     boolean isStopped;
+    AxonCRServo axonCRServo;
+    BTJPID pid;
+
+    BTJLimeLight limeLight;
 
 
-    public Turret(HardwareMap hardwareMap) {
+
+    public Turret(HardwareMap hardwareMap,AllianceColor allianceColor) {
         axonCRServo = new AxonCRServo(hardwareMap, BTJConfiguration.TURRET_SERVO_NAME, BTJConfiguration.TURRET_ENCODER_NAME);
         axonCRServo.setDirection(BTJDirections.TURRET_SERVO_DIRECTION);
         targetAngle = 0;
         pid = new BTJPID(KP, KI, KD);
         isStopped = false;
         axonCRServo.resetAngle();
+        limeLight = new BTJLimeLight(hardwareMap,allianceColor);
     }
 
+
+    public void aimToTarget() {
+
+        double angle = BTJLimeLight.getAngel();
+
+        setAngle(targetAngle + Math.toRadians(angle));
+
+    }
     public void setAngle(double radians) {
         if (radians > MAX_ANGLE || radians < MIN_ANGLE)
             throw (new IllegalArgumentException("radiance = " + radians + " should be between " + MIN_ANGLE + " and " + MAX_ANGLE));
