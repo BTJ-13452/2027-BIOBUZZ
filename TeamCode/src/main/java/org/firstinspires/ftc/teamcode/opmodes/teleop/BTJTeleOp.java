@@ -13,7 +13,7 @@ public class BTJTeleOp extends OpMode {
     final int START_HEADING = 0;
     final double TIME_FOR_LONG_PRESS = 0.5;
 
-    Sorting sorting;
+
     BTJRobot robot;
     AllianceColor allianceColor = AllianceColor.RED;
 
@@ -39,7 +39,6 @@ public class BTJTeleOp extends OpMode {
     @Override
     public void init() {
         robot = new BTJRobot(hardwareMap, START_HEADING, allianceColor);
-        sorting = new Sorting(hardwareMap);
     }
 
     @Override
@@ -78,19 +77,12 @@ public class BTJTeleOp extends OpMode {
         }
 
         if (gamepad1.rightBumperWasPressed()) {
-            sorting.rightArm.activate();
+            robot.sorting.rightArm.activate();
+            robot.sorting.leftArm.deactivate();
         }
         if (gamepad1.leftBumperWasPressed()) {
-            sorting.rightArm.deactivate();
-        }
-
-        if (gamepad1.leftBumperWasPressed()) {
-            sorting.leftArm.activate();
-        }
-
-        if (gamepad1.rightBumperWasPressed()) {
-            sorting.leftArm.deactivate();
-
+            robot.sorting.rightArm.deactivate();
+            robot.sorting.leftArm.activate();
         }
     }
 
