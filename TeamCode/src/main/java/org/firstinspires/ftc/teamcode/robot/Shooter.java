@@ -125,9 +125,11 @@ public class Shooter implements BasicSystem {
 
     }
 
-    public double shooterByDistance() {
-        return COEFFICIENT * Math.pow(EXPONENT, BTJLimeLight.getDistance());
+    public double desiredAngleByDistance() {
+        double desiredAngle = COEFFICIENT * Math.pow(EXPONENT, BTJLimeLight.getDistance());
+        desiredAngle = Math.min(Math.max(SHOOTER_MIN_ANGLE, desiredAngle), SHOOTER_MAX_ANGLE);
 
+        return desiredAngle;
     }
 
     @Override
