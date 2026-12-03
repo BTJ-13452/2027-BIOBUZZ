@@ -79,6 +79,20 @@ public class Shooter implements BasicSystem {
         }
     }
 
+    public void changeOpeningSizeForPollen(ScoringElement scoringElement, double changeAmount) {
+        if (scoringElement == ScoringElement.POLLEN) {
+            servoPistonLeft.setPosition(LEFT_PISTON_POSITION_FOR_POLLEN + changeAmount);
+            servoPistonRight.setPosition(RIGHT_PISTON_POSITION_FOR_POLLEN + changeAmount);
+        }
+    }
+
+    public void changeOpeningSizeForNectar(ScoringElement scoringElement, double changeAmount) {
+        if (scoringElement == ScoringElement.POLLEN) {
+            servoPistonLeft.setPosition(LEFT_PISTON_POSITION_FOR_NECTAR + changeAmount);
+            servoPistonRight.setPosition(RIGHT_PISTON_POSITION_FOR_NECTAR + changeAmount);
+        }
+    }
+
     public ScoringElement getOpeningSize() {
         if (servoPistonRight.getPosition() == RIGHT_PISTON_POSITION_FOR_POLLEN)
             return ScoringElement.POLLEN;
