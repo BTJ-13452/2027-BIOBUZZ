@@ -133,6 +133,12 @@ public class Shooter implements BasicSystem {
     }
 
     @Override
+    public void update(){
+        setAngle(desiredAngleByDistance());
+    }
+
+
+    @Override
     public void activate() {
         shooterMotor1.setPower(MOTORS_MAX_POWER);
         shooterMotor2.setPower(MOTORS_MAX_POWER);
