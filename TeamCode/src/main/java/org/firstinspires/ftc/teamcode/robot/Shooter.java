@@ -42,7 +42,6 @@ public class Shooter implements BasicSystem {
     Servo servoPistonLeft;
     Servo servoPistonRight;
     Servo servoShooterAngle;
-
     BTJLimeLight limeLight;
 
     public Shooter(HardwareMap hardwareMap, AllianceColor allianceColor) {
@@ -126,7 +125,7 @@ public class Shooter implements BasicSystem {
     }
 
     public double desiredAngleByDistance() {
-        double desiredAngle = COEFFICIENT * Math.pow(EXPONENT, BTJLimeLight.getDistance());
+        double desiredAngle = COEFFICIENT * Math.pow(EXPONENT, limeLight.getDistance());
         desiredAngle = Math.min(Math.max(SHOOTER_MIN_ANGLE, desiredAngle), SHOOTER_MAX_ANGLE);
 
         return desiredAngle;
