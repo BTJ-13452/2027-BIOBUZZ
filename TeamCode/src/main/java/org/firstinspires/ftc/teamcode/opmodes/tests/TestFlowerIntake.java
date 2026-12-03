@@ -3,11 +3,11 @@ package org.firstinspires.ftc.teamcode.opmodes.tests;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.eventloop.opmode.Utility;
 
 import org.firstinspires.ftc.teamcode.robot.Intake;
 
-@Disabled
-@TeleOp
+@Utility
 public class TestFlowerIntake extends OpMode {
     Intake intake;
 
