@@ -12,10 +12,12 @@ import org.firstinspires.ftc.teamcode.util.pedro.procedures.Tests;
 public class Tuning {
     @Tuner
     public static Procedure tests() {
-        return new Tests(hardwareMap -> new Mecanum(hardwareMap, Constants.driveConfig), null, null);
-
+        return new Tests(
+                hardwareMap -> new Mecanum(hardwareMap, Constants.driveConfig),
+                hardwareMap -> new PinpointLocalizer(hardwareMap, Constants.localizerConfig),
+                null
+        );
     }
-
     @Tuner
     public static Procedure foresightTuner() {
         return new ForesightTuner((hardwareMap) -> new PinpointLocalizer(hardwareMap, Constants.localizerConfig), (hardwareMap) -> new Mecanum(hardwareMap, Constants.driveConfig));
