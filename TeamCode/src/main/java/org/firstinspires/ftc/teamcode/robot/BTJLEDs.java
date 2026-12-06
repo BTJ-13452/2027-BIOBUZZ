@@ -33,7 +33,7 @@ public class BTJLEDs implements BTJSystem {
 
 
     public BTJLEDs(HardwareMap hardwareMap) {
-        LEDs = hardwareMap.servo.get(BTJConfiguration.LEFT_LED);
+        LEDs = hardwareMap.servo.get(BTJConfiguration.LEDs);
 
     }
 

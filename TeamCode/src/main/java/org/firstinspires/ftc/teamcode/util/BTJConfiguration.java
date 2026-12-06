@@ -25,8 +25,7 @@ public class BTJConfiguration {
 
     public static final String TURRET_ENCODER_NAME = "Servo encoder";
     public static final String LIMELIGHT = "limelight";
-    public static final String LEFT_LED = "";
-    public static final String RIGHT_LED = "";
+    public static final String LEDs = "";
     public static final String PINPIONT = "pinpoint";
 
 
