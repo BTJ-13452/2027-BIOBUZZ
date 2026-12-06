@@ -28,10 +28,10 @@ public class Constants {
 
 
     public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
-        c.name.set(BTJConfiguration.PINPIONT);
+        c.name.set("pinpoint");
         c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_SWINGARM_POD);
-        c.xPodOffset.set(-3.2409628920667752);
-        c.yPodOffset.set(8.936233520507812);
+        c.xPodOffset.set(-5.378061129352239);
+        c.yPodOffset.set(12.508492056779035);
         c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
         c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
         c.globalDistanceUnit.set(DistanceUnit.INCH);
