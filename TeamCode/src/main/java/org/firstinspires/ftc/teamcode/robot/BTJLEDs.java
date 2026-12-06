@@ -29,18 +29,17 @@ public class BTJLEDs implements BTJSystem {
     }
 
 
-    Servo leftLED;
-    Servo rightLED;
+    Servo LEDs;
 
 
     public BTJLEDs(HardwareMap hardwareMap) {
-        leftLED = hardwareMap.servo.get(BTJConfiguration.LEFT_LED);
-        rightLED = hardwareMap.servo.get(BTJConfiguration.RIGHT_LED);
+        LEDs = hardwareMap.servo.get(BTJConfiguration.LEFT_LED);
+
     }
 
     public void setColor(Color color){
-        leftLED.setPosition(color.getValue());
-        rightLED.setPosition(color.getValue());
+        LEDs.setPosition(color.getValue());
+
     }
 
     @Override
