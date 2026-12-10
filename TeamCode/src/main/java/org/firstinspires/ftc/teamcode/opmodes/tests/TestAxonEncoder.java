@@ -38,7 +38,7 @@ public class TestAxonEncoder extends OpMode {
 
         axon.update();
         telemetry.addData("angle", axon.getAngle());
-        telemetry.addData("angle", axon.getTotalAngle());
+        telemetry.addData("total angle", axon.getTotalAngle());
         telemetry.update();
     }
 }
