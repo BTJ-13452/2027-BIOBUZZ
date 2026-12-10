@@ -12,12 +12,12 @@ public class BTJConfiguration {
 
     public static final String FLOWER_INTAKE_SERVO_RIGHT_NAME = "Flower servo right";
     public static final String FLOWER_INTAKE_SERVO_LEFT_NAME = "Flower servo left";
-    public static final String FLOWER_SHOOTER_SERVO_RIGHT_NAME = "";
-    public static final String FLOWER_SHOOTER_SERVO_LEFT_NAME = "";
+    public static final String FLOWER_SHOOTER_SERVO_RIGHT_NAME = "Flower shooter servo right";
+    public static final String FLOWER_SHOOTER_SERVO_LEFT_NAME = "Flower shooter servo left";
     public static final String TURRET_SERVO_NAME = "Turret servo";
-    public static final String PISTON_SERVO_LEFT_NAME = "";
-    public static final String PISTON_SERVO_RIGHT_NAME = "";
-    public static final String SHOOTER_ANGLE_SERVO_NAME = "";
+    public static final String PISTON_SERVO_LEFT_NAME = "Piston servo left";
+    public static final String PISTON_SERVO_RIGHT_NAME = "Piston servo right";
+    public static final String SHOOTER_ANGLE_SERVO_NAME = "Shoter angle servo";
     public static final String SORTING_SERVO_RIGHT_ARM_NAME = "Sorting servo right";
     public static final String SORTING_SERVO_LEFT_ARM_NAME = "Sorting servo left";
 
