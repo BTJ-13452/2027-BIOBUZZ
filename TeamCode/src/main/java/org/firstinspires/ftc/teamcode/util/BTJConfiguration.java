@@ -7,8 +7,8 @@ public class BTJConfiguration {
     public static final String BACK_RIGHT_WHEEL_NAME = "Back right";
     public static final String INTAKE_MOTOR_LEFT_NAME = "Intake motor left";
     public static final String INTAKE_MOTOR_RIGHT_NAME = "Intake motor right";
-    public static final String SHOOTER_MOTOR1_NAME = "";
-    public static final String SHOOTER_MOTOR2_NAME = "";
+    public static final String SHOOTER_MOTOR1_NAME = "Shooter motor 1";
+    public static final String SHOOTER_MOTOR2_NAME = "Shooter motor 2";
 
     public static final String FLOWER_INTAKE_SERVO_RIGHT_NAME = "Flower servo right";
     public static final String FLOWER_INTAKE_SERVO_LEFT_NAME = "Flower servo left";
