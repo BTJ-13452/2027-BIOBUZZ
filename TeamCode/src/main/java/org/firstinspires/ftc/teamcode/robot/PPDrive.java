@@ -4,17 +4,23 @@ import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.har
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
+import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.teamcode.util.BTJSystem;
 import org.firstinspires.ftc.teamcode.util.pedro.Constants;
 
-public class PPDrive extends Drive {
+public class PPDrive extends Drive{
 
 
     private Follower follower;
 
 
-    public PPDrive() {
+    public PPDrive(HardwareMap hardwareMap, double heading, boolean isFildoOn) {
         follower = Constants.create(hardwareMap);
+
+        isFieldoOn = isFildoOn;
+
+        heading = Math.toDegrees(follower.pose().heading());
 
     }
 

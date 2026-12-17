@@ -27,7 +27,7 @@ public class BTJRobot implements BTJSystem {
     BTJSystem[] systems = new BTJSystem[]{drive, intake, shooter, turret, sorting};
 
     public BTJRobot(HardwareMap hardwareMap, double startHeading, AllianceColor allianceColor) {
-        drive = new RegularDrive(hardwareMap, startHeading, START_FIELDO);
+        drive = new PPDrive(hardwareMap, startHeading, START_FIELDO);
         intake = new Intake(hardwareMap);
         sorting = new Sorting(hardwareMap);
 //        shooter = new Shooter(hardwareMap);

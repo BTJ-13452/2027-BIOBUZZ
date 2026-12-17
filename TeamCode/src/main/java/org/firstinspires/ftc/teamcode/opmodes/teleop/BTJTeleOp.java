@@ -1,25 +1,17 @@
 package org.firstinspires.ftc.teamcode.opmodes.teleop;
 
-import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.robot.BTJRobot;
 import org.firstinspires.ftc.teamcode.util.AllianceColor;
 import org.firstinspires.ftc.teamcode.util.ScoringElement;
-import org.firstinspires.ftc.teamcode.util.pedro.Constants;
 
 @TeleOp
 public class BTJTeleOp extends OpMode {
-    private Follower follower;
-
     final int START_HEADING = 0;
     final double TIME_FOR_LONG_PRESS = 0.5;
     final double TRIGGER_PRESS_THRESHOLD = 0.5;
-
-    final double forward = -gamepad1.left_stick_y;
-    final double lateral = gamepad1.left_stick_x;
-    final double turn = gamepad1.right_stick_x;
 
 
     BTJRobot robot;
@@ -46,7 +38,6 @@ public class BTJTeleOp extends OpMode {
 
     @Override
     public void init() {
-        follower = Constants.create(hardwareMap);
         robot = new BTJRobot(hardwareMap, START_HEADING, allianceColor);
     }
 
@@ -57,10 +48,7 @@ public class BTJTeleOp extends OpMode {
 
     @Override
     public void loop() {
-
-        follower.manual(forward, lateral, turn);
-        follower.update();
-
+        robot.drive.drive(gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x);
 
         if (gamepad1.rightStickButtonWasPressed()) {
             if (robot.drive.isFildoOn())
