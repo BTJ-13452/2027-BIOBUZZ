@@ -17,7 +17,7 @@ public class BTJConfiguration {
     public static final String TURRET_SERVO_NAME = "Turret servo";
     public static final String PISTON_SERVO_LEFT_NAME = "Piston servo left";
     public static final String PISTON_SERVO_RIGHT_NAME = "Piston servo right";
-    public static final String SHOOTER_ANGLE_SERVO_NAME = "Shoter angle servo";
+    public static final String SHOOTER_ANGLE_SERVO_NAME = "Shooter angle servo";
     public static final String SORTING_SERVO_RIGHT_ARM_NAME = "Sorting servo right";
     public static final String SORTING_SERVO_LEFT_ARM_NAME = "Sorting servo left";
 
