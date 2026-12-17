@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.util.ScoringElement;
 
 public class Shooter implements BasicSystem {
 
-    final double MOTORS_MAX_POWER = 1;
+    final double MOTORS_MAX_POWER = 0.6;
     final double RIGHT_PISTON_POSITION_FOR_POLLEN = 1;
     final double LEFT_PISTON_POSITION_FOR_POLLEN = 1;
     final double RIGHT_PISTON_POSITION_FOR_NECTAR = 0;
