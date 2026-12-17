@@ -65,7 +65,7 @@ public class Shooter implements BasicSystem {
 
         pidfCoefficients = new PIDFCoefficients(KP, KD, KI, KF);
 
-//        shooterToFlower = new ShooterToFlower(hardwareMap);
+        shooterToFlower = new ShooterToFlower(hardwareMap);
     }
 
     public void setOpeningSize(ScoringElement scoringElement) {
@@ -132,7 +132,7 @@ public class Shooter implements BasicSystem {
     }
 
     @Override
-    public void update(){
+    public void update() {
         setAngle(desiredAngleByDistance());
     }
 
