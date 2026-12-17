@@ -27,6 +27,7 @@ public class TestShooter extends OpMode {
 
     @Override
     public void loop() {
+        shooter.activate();
         if (gamepad1.xWasPressed()){
             shooter.setOpeningSize(ScoringElement.NECTAR);
         }
