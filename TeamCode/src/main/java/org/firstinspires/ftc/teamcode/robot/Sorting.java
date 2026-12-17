@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.robot;
 
 import static android.os.SystemClock.sleep;
 
+import android.util.Size;
+
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -9,6 +11,7 @@ import org.firstinspires.ftc.teamcode.util.BTJConfiguration;
 import org.firstinspires.ftc.teamcode.util.BTJDirections;
 import org.firstinspires.ftc.teamcode.util.BTJSystem;
 import org.firstinspires.ftc.teamcode.util.BasicSystem;
+import org.firstinspires.ftc.vision.VisionPortal;
 
 import java.util.LinkedList;
 import java.util.Queue;
@@ -21,8 +24,7 @@ public class Sorting implements BTJSystem {
 
     public Arm rightArm;
     public Arm leftArm;
-
-
+    VisionPortal camera;
     Queue<Arm> armsOrder = new LinkedList<>();
 
     public Sorting(HardwareMap hardwareMap) {
@@ -37,6 +39,10 @@ public class Sorting implements BTJSystem {
                 BTJDirections.SORTING_SERVO_LEFT_ARM_DIRECTION,
                 SORTING_ARM_LEFT_LOADING_POSITION,
                 SORTING_ARM_LEFT_DEFAULT_POSITION);
+//
+//        camera = new VisionPortal.Builder()
+//                .addProcessor()
+//                .setCameraResolution(new Size());
     }
 
     public void setArmsOrder(Arm... arms) {
@@ -109,6 +115,6 @@ public class Sorting implements BTJSystem {
 
             return "Is active: " + isActive();
         }
-    }
+    }   
 
 }
