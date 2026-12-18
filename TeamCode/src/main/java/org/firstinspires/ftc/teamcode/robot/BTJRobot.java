@@ -24,13 +24,15 @@ public class BTJRobot implements BTJSystem {
     public Sorting sorting;
     public Turret turret;
 
-    BTJSystem[] systems = new BTJSystem[]{drive, intake, shooter, turret, sorting};
+    BTJSystem[] systems;
 
     public BTJRobot(HardwareMap hardwareMap, double startHeading, AllianceColor allianceColor) {
         drive = new PPDrive(hardwareMap, startHeading, START_FIELDO);
         intake = new Intake(hardwareMap);
         sorting = new Sorting(hardwareMap);
-//        shooter = new Shooter(hardwareMap);
+        // shooter = new Shooter(hardwareMap);
+
+        systems = new BTJSystem[]{drive, intake, shooter, turret, sorting};
 
         if (allianceColor == AllianceColor.BLUE) {
             targetLeft = BlueTargetLeft;
@@ -39,9 +41,7 @@ public class BTJRobot implements BTJSystem {
             targetLeft = RedTargetLeft;
             targetRight = RedTargetRight;
         }
-
     }
-
     public double calculateTargetAngle(double robotX, double robotY, double robotHeading) {
 
 
@@ -78,7 +78,9 @@ public class BTJRobot implements BTJSystem {
     @Override
     public void emergencyStop() {
         for (int i = 0; i < systems.length; i++) {
-            systems[i].emergencyStop();
+            if (systems[i] != null) {
+                systems[i].emergencyStop();
+            }
         }
     }
 
@@ -86,7 +88,9 @@ public class BTJRobot implements BTJSystem {
     public String toString() {
         String output = "";
         for (int i = 0; i < systems.length; i++) {
-            output += ("\n" + systems[i].getClass() + ": \n" + systems[i].toString() + "\n");
+            if (systems[i] != null) {
+                output += ("\n" + systems[i].getClass() + ": \n" + systems[i].toString() + "\n");
+            }
         }
         return output;
     }
@@ -94,7 +98,9 @@ public class BTJRobot implements BTJSystem {
     @Override
     public void update() {
         for (int i = 0; i < systems.length; i++) {
-            systems[i].update();
+            if (systems[i] != null) {
+                systems[i].update();
+            }
         }
     }
 
