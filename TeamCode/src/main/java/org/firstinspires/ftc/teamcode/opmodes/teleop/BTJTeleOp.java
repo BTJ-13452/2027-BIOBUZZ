@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes.teleop;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -8,6 +9,7 @@ import org.firstinspires.ftc.teamcode.util.AllianceColor;
 import org.firstinspires.ftc.teamcode.util.ScoringElement;
 
 @TeleOp
+@Disabled
 public class BTJTeleOp extends OpMode {
     final int START_HEADING = 0;
     final double TIME_FOR_LONG_PRESS = 0.5;
@@ -16,28 +18,8 @@ public class BTJTeleOp extends OpMode {
     boolean xPressed = false;
     boolean xEjected = false;
 
-
     BTJRobot robot;
-    AllianceColor allianceColor = AllianceColor.RED;
-
-    Thread xLongPress = new Thread(new Runnable() {
-        @Override
-        public void run() {
-            double startTime = time;
-            while (time - startTime < TIME_FOR_LONG_PRESS) {
-                if (gamepad1.xWasReleased()) {
-                    if (robot.intake.isActive())
-                        robot.intake.deactivate();
-                    else
-                        robot.intake.activate();
-                    break;
-                }
-            }
-            if (!gamepad1.xWasReleased()) {
-                robot.intake.eject();
-            }
-        }
-    });
+    AllianceColor allianceColor;
 
     @Override
     public void init() {
@@ -47,7 +29,9 @@ public class BTJTeleOp extends OpMode {
     @Override
     public void start() {
         robot.intake.intakeFromFlower.moveToInitPosition();
-        robot.shooter.activate();
+        if (robot.shooter != null) {
+            robot.shooter.activate();
+        }
     }
 
     @Override
@@ -82,14 +66,12 @@ public class BTJTeleOp extends OpMode {
             }
         }
 
-
         if (gamepad1.bWasPressed()) {
             if (robot.intake.intakeFromFlower.isActive())
                 robot.intake.intakeFromFlower.deactivate();
             else
                 robot.intake.intakeFromFlower.activate();
         }
-
 
         if (robot.shooter != null) {
             if (gamepad1.yWasPressed()) {
@@ -98,35 +80,34 @@ public class BTJTeleOp extends OpMode {
                 else
                     robot.shooter.activate();
             }
-        }
-        if (gamepad1.aWasPressed()) {
-            if (robot.shooter.shooterToFlower.isActive())
-                robot.shooter.shooterToFlower.activate();
-            else
-                robot.shooter.shooterToFlower.deactivate();
-        }
 
+            if (gamepad1.aWasPressed()) {
+                if (robot.shooter.shooterToFlower.isActive())
+                    robot.shooter.shooterToFlower.deactivate();
+                else
+                    robot.shooter.shooterToFlower.activate();
+            }
+        }
 
         if (gamepad1.rightBumperWasPressed()) {
-            robot.shooter.setOpeningSize(ScoringElement.POLLEN);
+            if (robot.shooter != null) robot.shooter.setOpeningSize(ScoringElement.POLLEN);
             robot.sorting.setArmsOrder(robot.sorting.rightArm);
         }
 
         if (gamepad1.leftBumperWasPressed()) {
-            robot.shooter.setOpeningSize(ScoringElement.POLLEN);
+            if (robot.shooter != null) robot.shooter.setOpeningSize(ScoringElement.POLLEN);
             robot.sorting.setArmsOrder(robot.sorting.leftArm);
         }
 
         if (gamepad1.right_trigger > TRIGGER_PRESS_THRESHOLD) {
-            robot.shooter.setOpeningSize(ScoringElement.NECTAR);
+            if (robot.shooter != null) robot.shooter.setOpeningSize(ScoringElement.NECTAR);
             robot.sorting.setArmsOrder(robot.sorting.rightArm);
         }
 
         if (gamepad1.left_trigger > TRIGGER_PRESS_THRESHOLD) {
-            robot.shooter.setOpeningSize(ScoringElement.POLLEN);
+            if (robot.shooter != null) robot.shooter.setOpeningSize(ScoringElement.POLLEN);
             robot.sorting.setArmsOrder(robot.sorting.leftArm);
         }
-
 
         if (gamepad1.dpadUpWasPressed()) {
             robot.sorting.setArmsOrder(
@@ -164,20 +145,11 @@ public class BTJTeleOp extends OpMode {
             );
         }
 
-
-
         robot.update();
     }
 
-
     @Override
     public void stop() {
-        if (xLongPress.isAlive()) {
-            xLongPress.interrupt();
-        }
-
-
-
         robot.emergencyStop();
     }
 }
