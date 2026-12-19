@@ -12,6 +12,9 @@ public class BTJTeleOp extends OpMode {
     final int START_HEADING = 0;
     final double TIME_FOR_LONG_PRESS = 0.5;
     final double TRIGGER_PRESS_THRESHOLD = 0.5;
+    double xPressStartTime = 0;
+    boolean xPressed = false;
+    boolean xEjected = false;
 
 
     BTJRobot robot;
@@ -43,7 +46,8 @@ public class BTJTeleOp extends OpMode {
 
     @Override
     public void start() {
-        robot.intake.intakeFromFlower.deactivate();
+        robot.intake.intakeFromFlower.moveToInitPosition();
+        robot.shooter.activate();
     }
 
     @Override
@@ -57,9 +61,25 @@ public class BTJTeleOp extends OpMode {
                 robot.drive.activateFieldo();
         }
 
-
         if (gamepad1.xWasPressed()) {
-            xLongPress.start();
+            xPressStartTime = time;
+            xPressed = true;
+            xEjected = false;
+        }
+
+        if (xPressed) {
+            if (gamepad1.xWasReleased()) {
+                if (!xEjected) {
+                    if (robot.intake.isActive())
+                        robot.intake.deactivate();
+                    else
+                        robot.intake.activate();
+                }
+                xPressed = false;
+            } else if (!xEjected && (time - xPressStartTime >= TIME_FOR_LONG_PRESS)) {
+                robot.intake.eject();
+                xEjected = true;
+            }
         }
 
 
