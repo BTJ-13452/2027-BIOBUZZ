@@ -1,27 +1,21 @@
 package org.firstinspires.ftc.teamcode.robot;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
-
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.util.BTJSystem;
 import org.firstinspires.ftc.teamcode.util.pedro.Constants;
 
-public class PPDrive extends Drive{
-
+public class PPDrive extends Drive {
 
     private Follower follower;
 
-
-    public PPDrive(HardwareMap hardwareMap, double heading, boolean isFildoOn) {
-        follower = Constants.create(hardwareMap);
-
-        isFieldoOn = isFildoOn;
-
-        heading = Math.toDegrees(follower.pose().heading());
-
+    public PPDrive(HardwareMap hardwareMap, double heading, boolean isFieldoOn) {
+        this.follower = Constants.create(hardwareMap);
+        this.isFieldoOn = isFieldoOn;
+        if (this.follower != null) {
+            this.follower.setHeading(Math.toRadians(heading));
+        }
     }
 
     @Override
