@@ -54,8 +54,11 @@ public class Sorting implements BTJSystem {
 
     @Override
     public void update() {
-        if (!rightArm.isActive() && !leftArm.isActive() && !armsOrder.contains(0)){
-            armsOrder.poll().scoringElementLift.run();
+        if (!rightArm.isActive() && !leftArm.isActive() && !armsOrder.isEmpty()) {
+            Arm nextArm = armsOrder.poll();
+            if (nextArm != null) {
+                nextArm.scoringElementLift.run();
+            }
         }
     }
 
