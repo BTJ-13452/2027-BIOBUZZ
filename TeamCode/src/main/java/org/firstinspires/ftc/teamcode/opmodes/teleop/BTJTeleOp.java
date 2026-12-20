@@ -30,9 +30,9 @@ public class BTJTeleOp extends OpMode {
     @Override
     public void start() {
         robot.intake.intakeFromFlower.moveToInitPosition();
-        if (robot.shooter != null) {
-            robot.shooter.activate();
-        }
+//        if (robot.shooter != null) {
+//            robot.shooter.activate();
+//        }
     }
 
     @Override
