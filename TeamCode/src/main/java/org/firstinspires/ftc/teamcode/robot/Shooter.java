@@ -106,13 +106,14 @@ public class Shooter implements BasicSystem {
                 * (SHOOTER_ANGLE_SERVO_MAX_POSITION - SHOOTER_ANGLE_SERVO_MIN_POSITION))
                 + SHOOTER_ANGLE_SERVO_MIN_POSITION;
 
+        position = Math.min(Math.max(SHOOTER_ANGLE_SERVO_MIN_POSITION, position), SHOOTER_ANGLE_SERVO_MAX_POSITION);
         servoShooterAngle.setPosition(position);
     }
 
     public double getAngle() {
         double position = servoShooterAngle.getPosition();
-        double angle = (((position - SHOOTER_ANGLE_SERVO_MIN_POSITION) / (SHOOTER_MAX_ANGLE - SHOOTER_MIN_ANGLE))
-                * (SHOOTER_ANGLE_SERVO_MAX_POSITION - SHOOTER_ANGLE_SERVO_MIN_POSITION))
+        double angle = (((position - SHOOTER_ANGLE_SERVO_MIN_POSITION) / (SHOOTER_ANGLE_SERVO_MAX_POSITION - SHOOTER_ANGLE_SERVO_MIN_POSITION))
+                * (SHOOTER_MAX_ANGLE - SHOOTER_MIN_ANGLE))
                 + SHOOTER_MIN_ANGLE;
         return angle;
     }
@@ -133,7 +134,7 @@ public class Shooter implements BasicSystem {
 
     @Override
     public void update() {
-        setAngle(desiredAngleByDistance());
+//        setAngle(desiredAngleByDistance());
     }
 
 

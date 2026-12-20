@@ -15,6 +15,7 @@ public class BTJTeleOp extends OpMode {
     final double TIME_FOR_LONG_PRESS = 0.5;
     final double TRIGGER_PRESS_THRESHOLD = 0.5;
     double xPressStartTime = 0;
+    double angele = 0;
     boolean xPressed = false;
     boolean xEjected = false;
 
@@ -110,40 +111,19 @@ public class BTJTeleOp extends OpMode {
         }
 
         if (gamepad1.dpadUpWasPressed()) {
-            robot.sorting.setArmsOrder(
-                    robot.sorting.rightArm,
-                    robot.sorting.leftArm,
-                    robot.sorting.rightArm,
-                    robot.sorting.leftArm
-            );
+            angele = Math.min(1.0, angele + 0.1);
+            if (robot.shooter != null) {
+                robot.shooter.setAngle(angele);
+            }
         }
 
         if (gamepad1.dpadDownWasPressed()) {
-            robot.sorting.setArmsOrder(
-                    robot.sorting.leftArm,
-                    robot.sorting.rightArm,
-                    robot.sorting.leftArm,
-                    robot.sorting.rightArm
-            );
+            angele = Math.max(0.0, angele - 0.1);
+            if (robot.shooter != null) {
+                robot.shooter.setAngle(angele);
+            }
         }
 
-        if (gamepad1.dpadLeftWasPressed()) {
-            robot.sorting.setArmsOrder(
-                    robot.sorting.leftArm,
-                    robot.sorting.leftArm,
-                    robot.sorting.rightArm,
-                    robot.sorting.rightArm
-            );
-        }
-
-        if (gamepad1.dpadRightWasPressed()) {
-            robot.sorting.setArmsOrder(
-                    robot.sorting.rightArm,
-                    robot.sorting.rightArm,
-                    robot.sorting.leftArm,
-                    robot.sorting.leftArm
-            );
-        }
 
         robot.update();
     }
