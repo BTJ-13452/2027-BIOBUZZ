@@ -7,16 +7,26 @@ import android.util.Size;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.teamcode.util.BTJConfiguration;
 import org.firstinspires.ftc.teamcode.util.BTJDirections;
 import org.firstinspires.ftc.teamcode.util.BTJSystem;
 import org.firstinspires.ftc.teamcode.util.BasicSystem;
 import org.firstinspires.ftc.vision.VisionPortal;
+import org.firstinspires.ftc.vision.opencv.ImageRegion;
+import org.firstinspires.ftc.vision.opencv.PredominantColorProcessor;
 
 import java.util.LinkedList;
 import java.util.Queue;
 
 public class Sorting implements BTJSystem {
+    public enum ScoringElement {
+        POLLEN,
+        RED_NECTAR,
+        BLUE_NECTAR,
+        NONE
+    }
+
     final double SORTING_ARM_RIGHT_LOADING_POSITION = 1;
     final double SORTING_ARM_LEFT_LOADING_POSITION = 1;
     final double SORTING_ARM_RIGHT_DEFAULT_POSITION = 0;
@@ -24,8 +34,21 @@ public class Sorting implements BTJSystem {
 
     public Arm rightArm;
     public Arm leftArm;
-    VisionPortal camera;
+    PredominantColorProcessor colorProcessorRightFront;
+    PredominantColorProcessor colorProcessorLeftFront;
+    PredominantColorProcessor colorProcessorRightBack;
+    PredominantColorProcessor colorProcessorLeftBack;
     Queue<Arm> armsOrder = new LinkedList<>();
+
+    boolean isOpModeActive;
+    Thread repeatedlyUpdateScoringElements = new Thread(new Runnable() {
+        @Override
+        public void run() {
+            while (isOpModeActive) {
+                updateScoringElements();
+            }
+        }
+    });
 
     public Sorting(HardwareMap hardwareMap) {
         rightArm = new Arm(hardwareMap,
@@ -39,10 +62,65 @@ public class Sorting implements BTJSystem {
                 BTJDirections.SORTING_SERVO_LEFT_ARM_DIRECTION,
                 SORTING_ARM_LEFT_LOADING_POSITION,
                 SORTING_ARM_LEFT_DEFAULT_POSITION);
-//
-//        camera = new VisionPortal.Builder()
-//                .addProcessor()
-//                .setCameraResolution(new Size());
+
+        colorProcessorRightFront = new PredominantColorProcessor.Builder()
+                .setRoi(ImageRegion.asUnityCenterCoordinates(-0.1, 0.1, 0.1, -0.1))
+                .setSwatches(
+                        PredominantColorProcessor.Swatch.RED,
+                        PredominantColorProcessor.Swatch.BLACK,
+                        PredominantColorProcessor.Swatch.BLUE,
+                        PredominantColorProcessor.Swatch.GREEN,
+                        PredominantColorProcessor.Swatch.YELLOW,
+                        PredominantColorProcessor.Swatch.PURPLE,
+                        PredominantColorProcessor.Swatch.WHITE)
+                .build();
+
+        colorProcessorLeftFront = new PredominantColorProcessor.Builder()
+                .setRoi(ImageRegion.asUnityCenterCoordinates(-0.1, 0.1, 0.1, -0.1))
+                .setSwatches(
+                        PredominantColorProcessor.Swatch.RED,
+                        PredominantColorProcessor.Swatch.BLACK,
+                        PredominantColorProcessor.Swatch.BLUE,
+                        PredominantColorProcessor.Swatch.GREEN,
+                        PredominantColorProcessor.Swatch.YELLOW,
+                        PredominantColorProcessor.Swatch.PURPLE,
+                        PredominantColorProcessor.Swatch.WHITE)
+                .build();
+
+        colorProcessorRightBack = new PredominantColorProcessor.Builder()
+                .setRoi(ImageRegion.asUnityCenterCoordinates(-0.1, 0.1, 0.1, -0.1))
+                .setSwatches(
+                        PredominantColorProcessor.Swatch.RED,
+                        PredominantColorProcessor.Swatch.BLACK,
+                        PredominantColorProcessor.Swatch.BLUE,
+                        PredominantColorProcessor.Swatch.GREEN,
+                        PredominantColorProcessor.Swatch.YELLOW,
+                        PredominantColorProcessor.Swatch.PURPLE,
+                        PredominantColorProcessor.Swatch.WHITE)
+                .build();
+
+        colorProcessorLeftBack = new PredominantColorProcessor.Builder()
+                .setRoi(ImageRegion.asUnityCenterCoordinates(-0.1, 0.1, 0.1, -0.1))
+                .setSwatches(
+                        PredominantColorProcessor.Swatch.RED,
+                        PredominantColorProcessor.Swatch.BLACK,
+                        PredominantColorProcessor.Swatch.BLUE,
+                        PredominantColorProcessor.Swatch.GREEN,
+                        PredominantColorProcessor.Swatch.YELLOW,
+                        PredominantColorProcessor.Swatch.PURPLE,
+                        PredominantColorProcessor.Swatch.WHITE)
+                .build();
+
+        new VisionPortal.Builder()
+                .addProcessor(colorProcessorRightFront)
+                .addProcessor(colorProcessorLeftFront)
+                .addProcessor(colorProcessorRightBack)
+                .addProcessor(colorProcessorRightBack)
+                .setCameraResolution(new Size(320, 240))
+                .setCamera(hardwareMap.get(WebcamName.class, BTJConfiguration.SORTING_CAMERA))
+                .build();
+
+        isOpModeActive = true;
     }
 
     public void setArmsOrder(Arm... arms) {
@@ -52,6 +130,29 @@ public class Sorting implements BTJSystem {
         }
     }
 
+    public void updateScoringElements() {
+        rightArm.frontScoringElement = getScoringElement(colorProcessorRightFront);
+        rightArm.bakeScoringElement = getScoringElement(colorProcessorRightBack);
+        leftArm.frontScoringElement = getScoringElement(colorProcessorLeftFront);
+        leftArm.bakeScoringElement  = getScoringElement(colorProcessorLeftBack);
+    }
+
+    private ScoringElement getScoringElement(PredominantColorProcessor colorProcessor) {
+        PredominantColorProcessor.Result result = colorProcessor.getAnalysis();
+        switch (result.closestSwatch) {
+            case RED:
+                return ScoringElement.RED_NECTAR;
+            case BLUE:
+                return ScoringElement.BLUE_NECTAR;
+            case YELLOW:
+                return ScoringElement.POLLEN;
+            default:
+                return ScoringElement.NONE;
+        }
+
+    }
+
+
     @Override
     public void update() {
         if (!rightArm.isActive() && !leftArm.isActive() && !armsOrder.isEmpty()) {
@@ -60,6 +161,11 @@ public class Sorting implements BTJSystem {
                 nextArm.scoringElementLift.run();
             }
         }
+    }
+
+    @Override
+    public void emergencyStop() {
+        isOpModeActive = false;
     }
 
     @Override
@@ -75,6 +181,8 @@ public class Sorting implements BTJSystem {
         final int WAIT_FOR_ARM_TO_GET_TO_REST_POSITION = 500;
 
         Servo servoArm;
+        public ScoringElement frontScoringElement;
+        public ScoringElement bakeScoringElement;
         double loadingPosition;
         double defaultPosition;
 
@@ -95,6 +203,9 @@ public class Sorting implements BTJSystem {
 
             this.loadingPosition = loadingPosition;
             this.defaultPosition = defaultPosition;
+
+            frontScoringElement = ScoringElement.NONE;
+            bakeScoringElement = ScoringElement.NONE;
         }
 
 
@@ -118,6 +229,6 @@ public class Sorting implements BTJSystem {
 
             return "Is active: " + isActive();
         }
-    }   
+    }
 
 }

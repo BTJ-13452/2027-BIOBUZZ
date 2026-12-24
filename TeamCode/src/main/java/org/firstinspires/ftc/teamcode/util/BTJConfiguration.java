@@ -27,6 +27,7 @@ public class BTJConfiguration {
     public static final String LIMELIGHT = "limelight";
     public static final String LEDs = "Led";
     public static final String PINPIONT = "pinpoint";
+    public static final String SORTING_CAMERA = "sorting camera";
 
 
 }
