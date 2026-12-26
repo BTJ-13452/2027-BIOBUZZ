@@ -1,15 +1,12 @@
 package org.firstinspires.ftc.teamcode.robot;
 
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
-
 import org.firstinspires.ftc.teamcode.util.BTJSystem;
 
 public abstract class Drive implements BTJSystem {
 
+    protected static final double ROTATION_SENSITIVITY = 1.0;
 
-    final double ROTATION_SENSITIVITY = 1;
-
-    boolean isFieldoOn;
+    protected boolean isFieldoOn = false;
 
     public void deactivateFieldo() {
         isFieldoOn = false;
@@ -19,15 +16,16 @@ public abstract class Drive implements BTJSystem {
         isFieldoOn = true;
     }
 
-    public boolean isFildoOn() {
+    public boolean isFieldoOn() {
         return isFieldoOn;
     }
-
 
     public abstract void drive(double x, double y, double r);
     public abstract void resetFieldo();
 
     @Override
-    public abstract String toString();
+    public abstract void emergencyStop();
 
+    @Override
+    public abstract String toString();
 }

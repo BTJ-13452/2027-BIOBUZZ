@@ -20,22 +20,35 @@ public class PPDrive extends Drive {
 
     @Override
     public void drive(double x, double y, double r) {
+        r *= ROTATION_SENSITIVITY;
+
+        // Pedro Pathing expects (forward, lateral, turn) -> (y, x, r)
         if (isFieldoOn) {
-            ManualDrive.driveOrHold(follower, ManualDrive.fieldCentric(x, y, r, follower.pose().heading()));
+            ManualDrive.driveOrHold(follower, ManualDrive.fieldCentric(y, x, r, follower.pose().heading()));
         } else {
-            ManualDrive.driveOrHold(follower, x, y, r);
+            ManualDrive.driveOrHold(follower, y, x, r);
         }
-        follower.update();
+    }
+
+    @Override
+    public void update() {
+        if (follower != null) {
+            follower.update();
+        }
     }
 
     @Override
     public void resetFieldo() {
-        follower.setHeading(0);
+        if (follower != null) {
+            follower.setHeading(0);
+        }
     }
 
     @Override
     public void emergencyStop() {
-        follower.stop();
+        if (follower != null) {
+            follower.stop();
+        }
     }
 
     @Override

@@ -7,7 +7,7 @@ import org.firstinspires.ftc.teamcode.util.BTJSystem;
 import org.firstinspires.ftc.teamcode.util.Point;
 
 public class BTJRobot implements BTJSystem {
-    final boolean START_FIELDO = true;
+    final boolean START_FIELDO = false;
 
     final Point BlueTargetLeft = new Point(84.31, 47.51);
     final Point BlueTargetRight = new Point(84.11, 86.82);
