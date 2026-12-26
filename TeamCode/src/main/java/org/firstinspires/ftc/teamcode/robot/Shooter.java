@@ -183,6 +183,8 @@ public class Shooter implements BasicSystem {
         final double FLOWER_SERVO_RIGHT_DEFAULT_POSITION = 0;
         final double FLOWER_SERVO_LEFT_SHOOTER_POSITION = 1;
         final double FLOWER_SERVO_LEFT_DEFAULT_POSITION = 0;
+        final double FLOWER_SERVO_LEFT_INIT_POSITION = 0;
+        final double FLOWER_SERVO_RIGHT_INIT_POSITION = 0;
 
         AxonServo flowerServoRight;
         AxonServo flowerServoLeft;
@@ -193,6 +195,12 @@ public class Shooter implements BasicSystem {
             flowerServoRight.setDirection(BTJDirections.FLOWER_SHOOTER_SERVO_RIGHT_DIRECTION);
             flowerServoLeft.setDirection(BTJDirections.FLOWER_SHOOTER_SERVO_LEFT_DIRECTION);
             deactivate();
+        }
+
+        public void MoveToInitPosition(){
+            flowerServoLeft.setPosition(FLOWER_SERVO_LEFT_INIT_POSITION);
+            flowerServoLeft.setPosition(FLOWER_SERVO_RIGHT_INIT_POSITION);
+
         }
 
         @Override
