@@ -115,9 +115,10 @@ public class Sorting implements BTJSystem {
                 .addProcessor(colorProcessorRightFront)
                 .addProcessor(colorProcessorLeftFront)
                 .addProcessor(colorProcessorRightBack)
-                .addProcessor(colorProcessorRightBack)
-                .setCameraResolution(new Size(320, 240))
+                .addProcessor(colorProcessorLeftBack)
+                .setCameraResolution(new Size(640, 480))
                 .setCamera(hardwareMap.get(WebcamName.class, BTJConfiguration.SORTING_CAMERA))
+                .enableLiveView(true)
                 .build();
 
         isOpModeActive = true;
