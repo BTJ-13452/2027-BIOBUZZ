@@ -16,6 +16,7 @@ public class BTJTeleOp extends OpMode {
     final double TRIGGER_PRESS_THRESHOLD = 0.5;
     double xPressStartTime = 0;
     double angele = 0;
+    double SHOOTER_POWERS_OFFSET_AMOUNT = 0.05;
     boolean xPressed = false;
     boolean xEjected = false;
 
@@ -39,7 +40,7 @@ public class BTJTeleOp extends OpMode {
 
     @Override
     public void loop() {
-      //  robot.turret.aimToTarget();
+        //  robot.turret.aimToTarget();
         robot.drive.drive(gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x);
 
         if (gamepad1.rightStickButtonWasPressed()) {
@@ -125,6 +126,15 @@ public class BTJTeleOp extends OpMode {
             if (robot.shooter != null) {
                 robot.shooter.setAngle(angele);
             }
+        }
+
+        if (gamepad1.dpadRightWasPressed()) {
+            robot.shooter.MOTORS_MAX_POWER += SHOOTER_POWERS_OFFSET_AMOUNT;
+        }
+
+        if (gamepad1.dpadLeftWasPressed()) {
+            robot.shooter.MOTORS_MAX_POWER -= SHOOTER_POWERS_OFFSET_AMOUNT;
+
         }
 
         robot.update();
