@@ -21,7 +21,7 @@ public class BTJRobot implements BTJSystem {
     public Intake intake;
     public Shooter shooter;
     public Sorting sorting;
-    public Turret turret;
+//    public Turret turret;
 
     BTJSystem[] systems;
 
@@ -31,7 +31,7 @@ public class BTJRobot implements BTJSystem {
         sorting = new Sorting(hardwareMap);
         shooter = new Shooter(hardwareMap, allianceColor);
 
-        systems = new BTJSystem[]{drive, intake, shooter, turret, sorting};
+        systems = new BTJSystem[]{drive, intake, shooter, sorting};
 
         if (allianceColor == AllianceColor.BLUE) {
             targetLeft = BlueTargetLeft;
@@ -56,12 +56,12 @@ public class BTJRobot implements BTJSystem {
         return Math.atan2(Math.sin(targetAngle), Math.cos(targetAngle));
     }
 
-    public void aimTurret(double robotX, double robotY, double robotHeading) {
-        if (turret != null) {
-            double targetAngle = calculateTargetAngle(robotX, robotY, robotHeading);
-            turret.setAngle(targetAngle);
-        }
-    }
+//    public void aimTurret(double robotX, double robotY, double robotHeading) {
+//        if (turret != null) {
+//            double targetAngle = calculateTargetAngle(robotX, robotY, robotHeading);
+//            turret.setAngle(targetAngle);
+//        }
+//    }
 
     @Override
     public void emergencyStop() {

@@ -26,7 +26,7 @@ public class BTJTeleOp extends OpMode {
     public void init() {
         robot = new BTJRobot(hardwareMap, START_HEADING, allianceColor);
         robot.intake.intakeFromFlower.moveToInitPosition();
-        robot.turret.aimToTarget();
+//        robot.turret.aimToTarget();
     }
 
     @Override
@@ -39,7 +39,7 @@ public class BTJTeleOp extends OpMode {
 
     @Override
     public void loop() {
-        robot.turret.aimToTarget();
+      //  robot.turret.aimToTarget();
         robot.drive.drive(gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x);
 
         if (gamepad1.rightStickButtonWasPressed()) {
