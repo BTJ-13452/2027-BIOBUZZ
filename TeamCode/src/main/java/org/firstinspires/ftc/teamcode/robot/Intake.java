@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.util.BasicSystem;
 
 public class Intake implements BasicSystem {
     final double MOTOR_INTAKE_POWER = 1;
-    final double MOTOR_EJECT_POWER = 1;
+    final double MOTOR_EJECT_POWER = -1;
 
     DcMotor motorLeft;
     DcMotor motorRight;
@@ -69,10 +69,10 @@ public class Intake implements BasicSystem {
     public class IntakeFromFlower implements BasicSystem {
         final double FLOWER_SERVO_RIGHT_INTAKE_POSITION = 0.07;
         final double FLOWER_SERVO_LEFT_INTAKE_POSITION = 0.07;
-        final double FLOWER_SERVO_RIGHT_DEFAULT_POSITION = 0.73;
-        final double FLOWER_SERVO_LEFT_DEFAULT_POSITION = 0.73;
-        final double FLOWER_SERVO_RIGHT_INIT_POSITION = 0.73;
-        final double FLOWER_SERVO_LEFT_INIT_POSITION = 0.73;
+        final double FLOWER_SERVO_RIGHT_DEFAULT_POSITION = 0.49;
+        final double FLOWER_SERVO_LEFT_DEFAULT_POSITION = 0.49;
+        final double FLOWER_SERVO_RIGHT_INIT_POSITION = 0.49;
+        final double FLOWER_SERVO_LEFT_INIT_POSITION = 0.49;
 
 
         AxonServo flowerServoRight;
