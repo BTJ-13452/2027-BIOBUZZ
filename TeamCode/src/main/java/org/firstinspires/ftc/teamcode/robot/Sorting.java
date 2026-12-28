@@ -133,9 +133,9 @@ public class Sorting implements BTJSystem {
 
     public void updateScoringElements() {
         rightArm.frontScoringElement = getScoringElement(colorProcessorRightFront);
-        rightArm.bakeScoringElement = getScoringElement(colorProcessorRightBack);
+        rightArm.backScoringElement = getScoringElement(colorProcessorRightBack);
         leftArm.frontScoringElement = getScoringElement(colorProcessorLeftFront);
-        leftArm.bakeScoringElement  = getScoringElement(colorProcessorLeftBack);
+        leftArm.backScoringElement = getScoringElement(colorProcessorLeftBack);
     }
 
     private ScoringElement getScoringElement(PredominantColorProcessor colorProcessor) {
@@ -183,7 +183,7 @@ public class Sorting implements BTJSystem {
 
         Servo servoArm;
         public ScoringElement frontScoringElement;
-        public ScoringElement bakeScoringElement;
+        public ScoringElement backScoringElement;
         double loadingPosition;
         double defaultPosition;
 
@@ -206,7 +206,7 @@ public class Sorting implements BTJSystem {
             this.defaultPosition = defaultPosition;
 
             frontScoringElement = ScoringElement.NONE;
-            bakeScoringElement = ScoringElement.NONE;
+            backScoringElement = ScoringElement.NONE;
         }
 
 
