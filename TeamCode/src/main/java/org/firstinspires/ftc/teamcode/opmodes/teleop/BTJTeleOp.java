@@ -90,13 +90,11 @@ public class BTJTeleOp extends OpMode {
         }
 
         if (gamepad1.rightBumperWasPressed()) {
-            if (robot.shooter != null) robot.shooter.setOpeningSize(ScoringElement.POLLEN);
-            robot.sorting.setArmsOrder(robot.sorting.rightArm);
+            if (robot.shooter != null) robot.sorting.setArmsOrder(robot.sorting.rightArm);
         }
 
         if (gamepad1.leftBumperWasPressed()) {
-            if (robot.shooter != null) robot.shooter.setOpeningSize(ScoringElement.POLLEN);
-            robot.sorting.setArmsOrder(robot.sorting.leftArm);
+            if (robot.shooter != null) robot.sorting.setArmsOrder(robot.sorting.leftArm);
         }
 
         if (gamepad1.right_trigger > TRIGGER_PRESS_THRESHOLD) {
