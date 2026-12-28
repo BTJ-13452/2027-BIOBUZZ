@@ -1,15 +1,9 @@
 package org.firstinspires.ftc.teamcode.opmodes.teleop;
-
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-
 import org.firstinspires.ftc.teamcode.robot.BTJRobot;
 import org.firstinspires.ftc.teamcode.util.AllianceColor;
 import org.firstinspires.ftc.teamcode.util.ScoringElement;
 
-@TeleOp
-@Disabled
 public class BTJTeleOp extends OpMode {
     final int START_HEADING = 0;
     final double TIME_FOR_LONG_PRESS = 0.5;
