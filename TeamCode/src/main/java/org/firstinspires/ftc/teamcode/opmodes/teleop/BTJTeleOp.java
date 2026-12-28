@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes.teleop;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+
 import org.firstinspires.ftc.teamcode.robot.BTJRobot;
 import org.firstinspires.ftc.teamcode.util.AllianceColor;
 import org.firstinspires.ftc.teamcode.util.ScoringElement;
@@ -12,7 +13,7 @@ public class BTJTeleOp extends OpMode {
     final double TRIGGER_PRESS_THRESHOLD = 0.5;
     double xPressStartTime = 0;
     double SHOOTER_POWERS_OFFSET_AMOUNT = 0.05;
-    double SHOOTER_POSITION_OFFSET_AMOUNT =0.017;
+    double SHOOTER_POSITION_OFFSET_AMOUNT = 0.017;
     boolean xPressed = false;
     boolean xEjected = false;
 
@@ -25,7 +26,6 @@ public class BTJTeleOp extends OpMode {
         robot.intake.intakeFromFlower.moveToInitPosition();
         robot.shooter.shooterToFlower.MoveToInitPosition();
 //        robot.turret.aimToTarget();
-
     }
 
     @Override
@@ -37,7 +37,6 @@ public class BTJTeleOp extends OpMode {
     public void loop() {
         //  robot.turret.aimToTarget();
         robot.drive.drive(gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x);
-
 
         if (gamepad1.rightStickButtonWasPressed()) {
             if (robot.drive.isFieldoOn())
@@ -78,9 +77,7 @@ public class BTJTeleOp extends OpMode {
             currentScoringElement = (currentScoringElement == ScoringElement.POLLEN)
                     ? ScoringElement.NECTAR
                     : ScoringElement.POLLEN;
-            if (robot.shooter != null) {
-                robot.shooter.setOpeningSize(currentScoringElement);
-            }
+            robot.shooter.setOpeningSize(currentScoringElement);
         }
 
         if (gamepad1.aWasPressed()) {
@@ -99,12 +96,12 @@ public class BTJTeleOp extends OpMode {
         }
 
         if (gamepad1.right_trigger > TRIGGER_PRESS_THRESHOLD) {
-            if (robot.shooter != null) robot.shooter.setOpeningSize(ScoringElement.NECTAR);
+            robot.shooter.setOpeningSize(ScoringElement.NECTAR);
             robot.sorting.setArmsOrder(robot.sorting.rightArm);
         }
 
         if (gamepad1.left_trigger > TRIGGER_PRESS_THRESHOLD) {
-            if (robot.shooter != null) robot.shooter.setOpeningSize(ScoringElement.POLLEN);
+            robot.shooter.setOpeningSize(ScoringElement.POLLEN);
             robot.sorting.setArmsOrder(robot.sorting.leftArm);
         }
 
@@ -131,12 +128,7 @@ public class BTJTeleOp extends OpMode {
         }
 
         robot.update();
-
-        telemetry.addData("ShooterAngle: ", robot.shooter.hoodAngle);
-        telemetry.addLine(robot.shooter.toString());
-        telemetry.update();
     }
-
 
 
     @Override
@@ -144,3 +136,4 @@ public class BTJTeleOp extends OpMode {
         robot.emergencyStop();
     }
 }
+
