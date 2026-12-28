@@ -10,8 +10,8 @@ import org.firstinspires.ftc.teamcode.util.BTJDirections;
 import org.firstinspires.ftc.teamcode.util.BasicSystem;
 
 public class Intake implements BasicSystem {
-    final double MOTOR_INTAKE_POWER = 0.6;
-    final double MOTOR_EJECT_POWER = -0.6;
+    final double MOTOR_INTAKE_POWER = 1;
+    final double MOTOR_EJECT_POWER = -1;
 
     DcMotor motorLeft;
     DcMotor motorRight;
