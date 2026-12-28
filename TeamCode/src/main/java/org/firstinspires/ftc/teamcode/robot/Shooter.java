@@ -21,10 +21,10 @@ public class Shooter implements BasicSystem {
     final double LEFT_PISTON_POSITION_FOR_POLLEN = 1;
     final double RIGHT_PISTON_POSITION_FOR_NECTAR = 0;
     final double LEFT_PISTON_POSITION_FOR_NECTAR = 0;
-    final double SHOOTER_ANGLE_SERVO_MAX_POSITION = 1;
-    final double SHOOTER_ANGLE_SERVO_MIN_POSITION = 0;
-    final double SHOOTER_MAX_ANGLE = (85.0 / 360) * 2 * Math.PI;
-    final double SHOOTER_MIN_ANGLE = (75.0 / 360) * 2 * Math.PI;
+    public final double SHOOTER_ANGLE_SERVO_MAX_POSITION = 1;
+    public final double SHOOTER_ANGLE_SERVO_MIN_POSITION = 0.427;
+    public final double SHOOTER_MAX_ANGLE = (85.0 / 360) * 2 * Math.PI;
+    public final double SHOOTER_MIN_ANGLE = (75.0 / 360) * 2 * Math.PI;
     final double COEFFICIENT = 2000;
     final double EXPONENT = 1;
     static double KP = 0;
@@ -32,6 +32,7 @@ public class Shooter implements BasicSystem {
     public static double KD = 0;
     public static double KF = 0;
     public double shooterPower = 0;
+    public double hoodAngle = SHOOTER_MIN_ANGLE;
 
 
     PIDFCoefficients pidfCoefficients;
@@ -143,7 +144,7 @@ public class Shooter implements BasicSystem {
 
     @Override
     public void activate() {
-        if (shooterPower >= MOTORS_MAX_POWER){
+        if (shooterPower >= MOTORS_MAX_POWER) {
             shooterPower = MOTORS_MAX_POWER;
         }
         shooterMotor1.setPower(shooterPower);
@@ -174,9 +175,8 @@ public class Shooter implements BasicSystem {
                 "Shooter motor2 power: " + shooterMotor2.getPower() + "\n" +
                 "PIDF Coefficients: " + pidfCoefficients.toString() + "\n" +
                 "Angle: " + getAngle() + "\n" +
+                "Servo angle position: " + servoShooterAngle.getPosition() + "\n" +
                 "Opening size: " + getOpeningSize() + "\n" +
-                "Shooter to flower: " + "\n" +
-                shooterToFlower.toString() + "\n" +
                 "Shooter to flower: " + "\n" +
                 shooterToFlower.toString();
 
@@ -203,7 +203,7 @@ public class Shooter implements BasicSystem {
             deactivate();
         }
 
-        public void MoveToInitPosition(){
+        public void MoveToInitPosition() {
             flowerServoLeft.setPosition(FLOWER_SERVO_LEFT_INIT_POSITION);
             flowerServoLeft.setPosition(FLOWER_SERVO_RIGHT_INIT_POSITION);
 
