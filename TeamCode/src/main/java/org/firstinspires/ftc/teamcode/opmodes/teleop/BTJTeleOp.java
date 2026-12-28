@@ -27,6 +27,7 @@ public class BTJTeleOp extends OpMode {
     public void init() {
         robot = new BTJRobot(hardwareMap, START_HEADING, allianceColor);
         robot.intake.intakeFromFlower.moveToInitPosition();
+        robot.shooter.shooterToFlower.MoveToInitPosition();
 //        robot.turret.aimToTarget();
     }
 
