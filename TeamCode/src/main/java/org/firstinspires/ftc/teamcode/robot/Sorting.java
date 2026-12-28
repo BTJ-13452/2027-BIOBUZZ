@@ -227,8 +227,9 @@ public class Sorting implements BTJSystem {
 
         @Override
         public String toString() {
-
-            return "Is active: " + isActive();
+            return "Is active: " + isActive() + "\n" +
+                    "Front scoring element: " + frontScoringElement + "\n" +
+                    "Back scoring element: " + backScoringElement;
         }
     }
 
