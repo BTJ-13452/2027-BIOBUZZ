@@ -5,6 +5,7 @@ import org.firstinspires.ftc.teamcode.util.AllianceColor;
 import org.firstinspires.ftc.teamcode.util.ScoringElement;
 
 public class BTJTeleOp extends OpMode {
+    ScoringElement currentScoringElement = ScoringElement.POLLEN;
     final int START_HEADING = 0;
     final double TIME_FOR_LONG_PRESS = 0.5;
     final double TRIGGER_PRESS_THRESHOLD = 0.5;
@@ -69,13 +70,21 @@ public class BTJTeleOp extends OpMode {
                 robot.intake.intakeFromFlower.activate();
         }
 
-        if (robot.shooter != null) {
-            if (gamepad1.yWasPressed()) {
-                if (robot.shooter.isActive())
-                    robot.shooter.deactivate();
-                else
-                    robot.shooter.activate();
+        if (gamepad1.yWasPressed()) {
+            currentScoringElement = (currentScoringElement == ScoringElement.POLLEN)
+                    ? ScoringElement.NECTAR
+                    : ScoringElement.POLLEN;
+            if (robot.shooter != null) {
+                robot.shooter.setOpeningSize(currentScoringElement);
             }
+        }
+
+        if (gamepad1.aWasPressed()) {
+            if (robot.shooter.shooterToFlower.isActive())
+                robot.shooter.shooterToFlower.deactivate();
+            else
+                robot.shooter.shooterToFlower.activate();
+
 
             if (gamepad1.aWasPressed()) {
                 if (robot.shooter.shooterToFlower.isActive())
