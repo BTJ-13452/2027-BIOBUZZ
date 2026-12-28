@@ -1,4 +1,5 @@
 package org.firstinspires.ftc.teamcode.opmodes.teleop;
+
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import org.firstinspires.ftc.teamcode.robot.BTJRobot;
 import org.firstinspires.ftc.teamcode.util.AllianceColor;
@@ -10,8 +11,8 @@ public class BTJTeleOp extends OpMode {
     final double TIME_FOR_LONG_PRESS = 0.5;
     final double TRIGGER_PRESS_THRESHOLD = 0.5;
     double xPressStartTime = 0;
-    double angele = 0;
     double SHOOTER_POWERS_OFFSET_AMOUNT = 0.05;
+    double SHOOTER_POSITION_OFFSET_AMOUNT =0.017;
     boolean xPressed = false;
     boolean xEjected = false;
 
@@ -24,6 +25,7 @@ public class BTJTeleOp extends OpMode {
         robot.intake.intakeFromFlower.moveToInitPosition();
         robot.shooter.shooterToFlower.MoveToInitPosition();
 //        robot.turret.aimToTarget();
+
     }
 
     @Override
@@ -106,18 +108,18 @@ public class BTJTeleOp extends OpMode {
             robot.sorting.setArmsOrder(robot.sorting.leftArm);
         }
 
-        if (gamepad1.dpadUpWasPressed()) {
-            angele = Math.min(1.0, angele + 0.1);
-            if (robot.shooter != null) {
-                robot.shooter.setAngle(angele);
-            }
+        if (gamepad1.dpadDownWasPressed()) {
+            robot.shooter.hoodAngle -= SHOOTER_POSITION_OFFSET_AMOUNT;
+            if (robot.shooter.SHOOTER_MIN_ANGLE > robot.shooter.hoodAngle)
+                robot.shooter.hoodAngle = robot.shooter.SHOOTER_MIN_ANGLE;
+            robot.shooter.setAngle(robot.shooter.hoodAngle);
         }
 
-        if (gamepad1.dpadDownWasPressed()) {
-            angele = Math.max(0.0, angele - 0.1);
-            if (robot.shooter != null) {
-                robot.shooter.setAngle(angele);
-            }
+        if (gamepad1.dpadUpWasPressed()) {
+            robot.shooter.hoodAngle += SHOOTER_POSITION_OFFSET_AMOUNT;
+            if (robot.shooter.SHOOTER_MAX_ANGLE < robot.shooter.hoodAngle)
+                robot.shooter.hoodAngle = robot.shooter.SHOOTER_MAX_ANGLE;
+            robot.shooter.setAngle(robot.shooter.hoodAngle);
         }
 
         if (gamepad1.dpadRightWasPressed()) {
@@ -126,14 +128,19 @@ public class BTJTeleOp extends OpMode {
 
         if (gamepad1.dpadLeftWasPressed()) {
             robot.shooter.shooterPower -= SHOOTER_POWERS_OFFSET_AMOUNT;
-
         }
 
         robot.update();
+
+        telemetry.addData("ShooterAngle: ", robot.shooter.hoodAngle);
+        telemetry.addLine(robot.shooter.toString());
+        telemetry.update();
     }
 
+
+
     @Override
-    public void stop()  {
+    public void stop() {
         robot.emergencyStop();
     }
 }
