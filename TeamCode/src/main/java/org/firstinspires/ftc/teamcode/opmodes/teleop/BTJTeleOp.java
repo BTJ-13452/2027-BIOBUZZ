@@ -84,14 +84,6 @@ public class BTJTeleOp extends OpMode {
                 robot.shooter.shooterToFlower.deactivate();
             else
                 robot.shooter.shooterToFlower.activate();
-
-
-            if (gamepad1.aWasPressed()) {
-                if (robot.shooter.shooterToFlower.isActive())
-                    robot.shooter.shooterToFlower.deactivate();
-                else
-                    robot.shooter.shooterToFlower.activate();
-            }
         }
 
         if (gamepad1.rightBumperWasPressed()) {
