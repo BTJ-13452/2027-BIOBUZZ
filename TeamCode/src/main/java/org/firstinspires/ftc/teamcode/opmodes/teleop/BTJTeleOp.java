@@ -35,6 +35,7 @@ public class BTJTeleOp extends OpMode {
         //  robot.turret.aimToTarget();
         robot.drive.drive(gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x);
 
+
         if (gamepad1.rightStickButtonWasPressed()) {
             if (robot.drive.isFieldoOn())
                 robot.drive.deactivateFieldo();
@@ -119,11 +120,11 @@ public class BTJTeleOp extends OpMode {
         }
 
         if (gamepad1.dpadRightWasPressed()) {
-            robot.shooter.MOTORS_MAX_POWER += SHOOTER_POWERS_OFFSET_AMOUNT;
+            robot.shooter.shooterPower += SHOOTER_POWERS_OFFSET_AMOUNT;
         }
 
         if (gamepad1.dpadLeftWasPressed()) {
-            robot.shooter.MOTORS_MAX_POWER -= SHOOTER_POWERS_OFFSET_AMOUNT;
+            robot.shooter.shooterPower -= SHOOTER_POWERS_OFFSET_AMOUNT;
 
         }
 

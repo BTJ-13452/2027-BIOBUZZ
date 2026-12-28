@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.util.ScoringElement;
 
 public class Shooter implements BasicSystem {
 
-    public double MOTORS_MAX_POWER = 0;
+    public final double MOTORS_MAX_POWER = 1;
     final double RIGHT_PISTON_POSITION_FOR_POLLEN = 1;
     final double LEFT_PISTON_POSITION_FOR_POLLEN = 1;
     final double RIGHT_PISTON_POSITION_FOR_NECTAR = 0;
@@ -31,6 +31,8 @@ public class Shooter implements BasicSystem {
     public static double KI = 0;
     public static double KD = 0;
     public static double KF = 0;
+    public double shooterPower = 0;
+
 
     PIDFCoefficients pidfCoefficients;
 
@@ -135,13 +137,17 @@ public class Shooter implements BasicSystem {
     @Override
     public void update() {
 //        setAngle(desiredAngleByDistance());
+        activate();
     }
 
 
     @Override
     public void activate() {
-        shooterMotor1.setPower(MOTORS_MAX_POWER);
-        shooterMotor2.setPower(MOTORS_MAX_POWER);
+        if (shooterPower >= MOTORS_MAX_POWER){
+            shooterPower = MOTORS_MAX_POWER;
+        }
+        shooterMotor1.setPower(shooterPower);
+        shooterMotor2.setPower(shooterPower);
     }
 
 
