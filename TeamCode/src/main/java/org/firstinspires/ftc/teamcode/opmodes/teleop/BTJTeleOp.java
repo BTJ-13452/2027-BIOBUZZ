@@ -28,6 +28,7 @@ public class BTJTeleOp extends OpMode {
 
     @Override
     public void start() {
+        robot.shooter.activate();
     }
 
     @Override
