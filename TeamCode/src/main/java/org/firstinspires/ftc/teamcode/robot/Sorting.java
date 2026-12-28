@@ -207,6 +207,8 @@ public class Sorting implements BTJSystem {
 
             frontScoringElement = ScoringElement.NONE;
             backScoringElement = ScoringElement.NONE;
+
+            deactivate();
         }
 
 
